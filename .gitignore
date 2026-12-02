@@ -1,0 +1,27 @@
+# Local survey data and previous hosting files.
+results.csv
+.survey_connection.json
+survey/
+*.docx
+*.zip
+
+# Credentials and local settings.
+.env
+.env.*
+.streamlit/secrets.toml
+.cursor/
+.codex/
+.agents/
+.aws/
+
+# Generated Python files and environments.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Operating system files.
+.DS_Store
+Thumbs.db
+Desktop.ini

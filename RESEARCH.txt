@@ -1,0 +1,122 @@
+RESEARCH AND THE FINAL DEMO
+
+Paper:
+Bruch, E., Feinberg, F., & Lee, K. Y. (2016).
+Extracting multistage screening rules from online dating activity data.
+PNAS, 113(38), 10530-10535. DOI: 10.1073/pnas.1522494113
+Open article: https://www.pnas.org/doi/10.1073/pnas.1522494113
+
+Finding:
+The analysis of 1.1 million browsing/writing decisions from 1,855 users
+supports staged screening, user differences, and age/smoking cutoffs.
+It is a statistical choice model, not a Mamdani engine or a source of
+universally optimal fuzzy rules. Its sample concerns one marriage-oriented
+site in the New York area, not all dating-app users.
+
+OUR INTERPRETATION FOR THIS PROJECT
+
+Keep the five current 0-10 fit ratings. This paper does not require a new
+feature set or automatic conversion from raw ages and kilometres.
+The original engine, its membership functions and seven rules are unchanged.
+The new presentation demo adds a separate preference-mapping layer; its
+scores are a new demo condition, not the original four-profile survey data.
+
+Candidate rules and what the current features support:
+
+1. IF a profile violates an explicit non-smoker preference THEN exclude it.
+   Already implemented as the same ordinary filter in both rankers.
+   The paper supports personalised smoking screening, not a universal ban.
+
+2. IF age fit is low THEN contribute a poor fuzzy match.
+   Already covered by Rule 1. Age fit is available, so no new feature is
+   needed. This is a soft contribution, not an absolute exclusion.
+   Making age a hard deal-breaker would need an explicit user setting and
+   a user-selected cutoff; the paper does not provide our 0-10 threshold.
+
+3. IF all five fits are high THEN the match is strong.
+   Already Rule 6; fully supported by the current inputs and engine.
+   This is our transparent design rule, not a finding from the paper.
+
+4. IF children fit is high, drinking fit is medium, and the other fits are
+   high THEN the match is good.
+   Already Rule 5; no new features are needed. Again this is our design
+   choice, not an empirically established rule supplied by the paper.
+
+5. IF a feature is important enough to exclude someone THEN let the user
+   explicitly choose that deal-breaker instead of assuming it for everyone.
+   Smoking already supports this. Other criteria would need a small new
+   preference setting, not a new fuzzy input. Those settings are not added
+   to this simple demo.
+
+WHAT THE PAPER DOES NOT VALIDATE
+
+- It does not establish that wanting children must outweigh drinking fit.
+  Its children-related predictor is not a validation of our future-family
+  suitability ratings. Rules 2-5 and 7 still express group assumptions.
+- Drinking, distance and activity rules are not empirically established by
+  this study. Its modelling discussion mentions local screening, but that
+  is not the same as estimating our distance-fit thresholds.
+- It does not identify best membership triangles, weights or score ranges.
+- Our one-sided demo ranks fit for Lea; it does not model mutual interest.
+
+CONNECTION TO OUR PILOT
+
+The original survey used this engine and fixed fit ratings. The intended
+Google Form labels were A=fuzzy and B=average. The charts show B preferred
+by 13/20 (65%) and A by 4/20 (20%). Confirm labels against the actual form.
+The comments support reviewing the severe penalty for uncertain children
+fit. The paper does not justify silently rewriting that rule after the study.
+
+SIMPLE PRESENTATION PLAN
+
+1. Open DEMO.cmd. Show 12 fictional people and their brick-toy avatars.
+2. Open Why you see Noah. Compare weekend drinking with Luca's most nights.
+3. Switch to Simple average and compare the scores and ranking.
+4. Change an importance dial in the sidebar and watch the rankings update.
+5. Save a profile; open Saved profiles to find it.
+6. Revisit preferences -> Simulate three dates -> soften smoking to Important.
+   The three smokers become eligible, with a soft penalty instead of exclusion.
+7. How it works shows closeness, adjusted inputs and active Mamdani rules.
+8. Reset example restores the demo defaults. START.cmd still opens the
+   original four-profile survey application.
+
+HOW THE SLIDE DEMO EXTENDS THE ORIGINAL ENGINE
+
+The source is Mixed Signals - Fuzzy Sets and Systems 1.pdf, slides 6-9.
+All profiles, biographies and original vector toy illustrations are fictional.
+
+1. Profile facts become five 0-10 fit ratings, before fuzzification.
+   For Special occasions, drinking fits are 2, 3, 5, 10, 7, 1 in the six
+   category order shown on slide 7. For other drinking preferences, the demo
+   uses 10 minus 3 per category step, bounded at zero.
+   Age fit loses 2 points per year outside the selected range, as in the
+   slide's 31-year-old example. Distance loses 1 point per 5 km beyond the
+   preferred limit. Family and activity use distance on a 0/5/10 scale.
+
+2. Importance adjusts mismatch before the existing engine sees it:
+   engine input = 10 - multiplier * (10 - fit).
+   Multipliers: ignored 0; nice-to-have 0.35; important/deal-breaker 1.
+   Ignoring an attribute neutralises its mismatch. If all dials are ignored,
+   the app explicitly leaves profiles unranked instead of showing perfect fit.
+
+3. An explicit deal-breaker excludes a profile that is not an exact acceptance
+   on that criterion. Within the age range or distance limit counts as exact.
+   Smoking has its own dial: ignored does nothing, nice-to-have multiplies a
+   smoker's score by 0.9, important by 0.65, deal-breaker excludes the smoker.
+   These same filters and factors apply to both compared methods.
+
+4. Simple average averages the importance-adjusted closeness ratings. Fuzzy
+   uses the original Mamdani engine on those same adjusted ratings.
+   Smoking's factor is applied afterwards.
+
+5. Revisit is a simulated check-in button, not a real scheduler or notification.
+   Saved profiles and choices exist only in the current Streamlit session.
+
+These conversions, multipliers and smoking factors are demo assumptions,
+not validated psychological measures or research-derived optimal values.
+The original rules still give family fit special influence. Reusing the old
+engine does not mean the added importance wrapper has been evaluated by the
+earlier survey. Reproduce that survey with START.cmd, not the new demo.
+
+Everything runs locally with the existing installed Python packages.
+The demo does not save answers, call a paid API, or provision hosting.
