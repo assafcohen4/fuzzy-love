@@ -5,8 +5,6 @@ import skfuzzy as fuzz
 
 from ranking import FEATURES
 
-VERSION = "2.0-direct-fit-ratings"  # Identifies the model in saved survey responses.
-
 # A triangle is defined by three positions: left end, peak, right end.
 # All five inputs use the same meanings of low, medium and high.
 SCALE = np.linspace(0, 10, 301)

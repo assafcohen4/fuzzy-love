@@ -1,27 +1,16 @@
-# Local survey data and previous hosting files.
-results.csv
-.survey_connection.json
-survey/
-*.docx
-*.zip
-
-# Credentials and local settings.
-.env
-.env.*
-.streamlit/secrets.toml
-.cursor/
-.codex/
-.agents/
-.aws/
-
-# Generated Python files and environments.
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.pytest_cache/
-
-# Operating system files.
-.DS_Store
-Thumbs.db
-Desktop.ini
+# This public repository contains the Streamlit website only.
+# When the website gains a source file, add it here before committing.
+*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/.streamlit/
+!/.streamlit/config.toml
+!/demo.py
+!/demo_profiles.py
+!/demo_matching.py
+!/advanced_settings.py
+!/fuzzy_engine.py
+!/average_engine.py
+!/ranking.py
+!/avatars.py

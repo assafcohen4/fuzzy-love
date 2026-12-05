@@ -1,4 +1,4 @@
-"""Put scored profiles in order. Both the demo and survey use the same tie rule."""
+"""Put scored profiles in order and give equal scores the same rank."""
 
 # Both engines receive the same five inputs. Smoking is a separate preference.
 FEATURES = ("children", "drinking", "age", "distance", "activity")
