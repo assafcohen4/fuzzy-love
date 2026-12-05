@@ -76,7 +76,7 @@ SIMPLE PRESENTATION PLAN
 5. Save a profile; open Saved profiles to find it.
 6. Revisit preferences -> Simulate three dates -> soften smoking to Important.
    The three smokers become eligible, with a soft penalty instead of exclusion.
-7. How it works shows closeness, adjusted inputs and active Mamdani rules.
+7. Open Adjust fuzzy engine to change the enabled rules or penalty settings.
 8. Reset example restores the demo defaults. START.cmd still opens the
    original four-profile survey application.
 

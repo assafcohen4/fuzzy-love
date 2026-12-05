@@ -1,6 +1,4 @@
-"""Small Streamlit app. All ranking mathematics is in fuzzy_engine.py."""
-import sys
-sys.dont_write_bytecode = True
+"""Streamlit interface for the original four-profile survey. Run with START.cmd."""
 import csv
 import json
 import random
@@ -10,7 +8,8 @@ from pathlib import Path
 import streamlit as st
 import fuzzy_engine as engine
 import survey_results as reports
-from profiles import BRIEF, DEFAULT_PROFILES
+from average_engine import simple_score
+from profiles import BRIEF, DEFAULT_PROFILES, rank_profiles
 
 RESULTS_FILE = Path(__file__).with_name("results.csv")
 
@@ -18,8 +17,8 @@ RESULTS_FILE = Path(__file__).with_name("results.csv")
 def build_scenario(profiles, non_smokers=True):
     preferences = {"non_smokers_only": non_smokers}
     return {"brief": BRIEF, "profiles": deepcopy(profiles), "preferences": preferences,
-            "fuzzy": engine.rank_profiles(profiles, preferences, "fuzzy"),
-            "simple": engine.rank_profiles(profiles, preferences, "simple")}
+            "fuzzy": rank_profiles(profiles, preferences, "fuzzy"),
+            "simple": rank_profiles(profiles, preferences, "simple")}
 
 
 def read_results():
@@ -91,8 +90,8 @@ with compare:
     st.caption("Example judgments: 0 = poor, 5 = moderate, 10 = ideal. Enter fit ratings, not actual ages or distances.")
     with st.form("ratings"):
         non_smokers = st.checkbox("Exclude smokers in both systems", value=True)
-        columns = {key: st.column_config.NumberColumn(title, min_value=0, max_value=10, step=1, required=True)
-                   for key, title in engine.FEATURES.items()}
+        columns = {key: st.column_config.NumberColumn(f"{key.title()} fit", min_value=0, max_value=10, step=1, required=True)
+                   for key in engine.FEATURES}
         profiles = st.data_editor(DEFAULT_PROFILES, hide_index=True, disabled=["name"],
                                   column_order=["name", "smoker", *engine.FEATURES],
                                   column_config={"name": "Profile", "smoker": "Smoker?", **columns}, key="profiles")
@@ -109,18 +108,17 @@ with compare:
             new_participant()
             st.success("Example updated. Open the Survey tab.")
     with st.expander("See fuzzy rules and calculation"):
-        st.write("\n\n".join(f"R{i}. {rule}" for i, rule in enumerate(engine.RULES, 1)))
         name = st.selectbox("Profile to explain", [p["name"] for p in state.current["profiles"]], index=1)
         person = next(p for p in state.current["profiles"] if p["name"] == name)
         if state.current["preferences"]["non_smokers_only"] and person["smoker"]:
             st.info("This smoker is excluded in both systems before scoring.")
         else:
-            trace = engine.mamdani({key: person[key] for key in engine.FEATURES})
+            trace = engine.explain_score(person)
             st.write("1. Entered ratings", trace["inputs"])
             st.write("2. Fuzzy memberships", trace["memberships"])
             st.write("3. Rule firing strengths", dict(trace["firings"]))
             st.write("4. Combined output levels", trace["output_levels"])
-            st.write(f"5. Centroid: {trace['score']:.2f}/10. Simple average: {engine.simple_score(person):.2f}/10.")
+            st.write(f"5. Centroid: {trace['score']:.2f}/10. Simple average: {simple_score(person):.2f}/10.")
 
 # 2. Show the frozen example under random A/B labels, then save one response.
 with survey:
