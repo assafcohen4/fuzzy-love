@@ -1,6 +1,6 @@
 """The baseline ranker gives each of the five fit ratings equal weight."""
 
-from ranking import FEATURES
+from engines import FEATURES
 
 
 def simple_score(ratings):

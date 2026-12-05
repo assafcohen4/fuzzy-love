@@ -2,8 +2,8 @@
 
 import streamlit as st
 
-from demo_matching import DEFAULT_AGE_PENALTY, DEFAULT_DISTANCE_PENALTY
-from fuzzy_engine import ALL_RULES, RULE_LABELS
+from matching.matches import DEFAULT_AGE_PENALTY, DEFAULT_DISTANCE_PENALTY
+from engines.fuzzy import ALL_RULES, RULE_LABELS
 
 
 def reset_advanced_settings():

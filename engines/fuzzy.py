@@ -3,7 +3,7 @@
 import numpy as np
 import skfuzzy as fuzz
 
-from ranking import FEATURES
+from engines import FEATURES
 
 # A triangle is defined by three positions: left end, peak, right end.
 # All five inputs use the same meanings of low, medium and high.

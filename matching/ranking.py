@@ -1,8 +1,5 @@
 """Put scored profiles in order and give equal scores the same rank."""
 
-# Both engines receive the same five inputs. Smoking is a separate preference.
-FEATURES = ("children", "drinking", "age", "distance", "activity")
-
 
 def ranked(rows, score_for):
     """Highest score first, unscored profiles last. Equal scores share a rank."""
