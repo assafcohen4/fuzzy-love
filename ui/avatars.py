@@ -2,6 +2,7 @@
 
 
 def avatar(seed):
+    """Turn a profile's avatar number into a small drawing. This never affects fit."""
     shirts = ["#2454a4", "#d74632", "#3a816e", "#7755a1", "#d59724", "#337f99"]
     backs = ["#e5eaf4", "#f4e4da", "#e0ece3", "#ece2f3"]
     hair = ["#392a24", "#8a4c2c", "#242424", "#b98632"][seed % 4]

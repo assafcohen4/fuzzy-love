@@ -1,5 +1,4 @@
-# This public repository contains the Streamlit website only.
-# When the website gains a source file, add it here before committing.
+# Keep survey data, personal files and credentials out of the public demo.
 *
 !/.gitignore
 !/README.md
@@ -8,17 +7,8 @@
 !/.streamlit/config.toml
 !/demo.py
 !/engines/
-!/engines/__init__.py
-!/engines/average.py
-!/engines/fuzzy.py
+!/engines/*.py
 !/matching/
-!/matching/__init__.py
-!/matching/matches.py
-!/matching/profiles.py
-!/matching/ranking.py
-!/website/
-!/website/__init__.py
-!/website/advanced_settings.py
-!/website/app.py
-!/website/avatars.py
-!/website/profile_text.py
+!/matching/*.py
+!/ui/
+!/ui/*.py

@@ -1,17 +1,18 @@
-# Fuzzy Love
+# Mixed Signals
 
-[Open the dating demo](https://fuzzy-love-cqucuowvuwt3uisf684zqg.streamlit.app/)
+Run `python -B -m streamlit run demo.py --server.runOnSave true` from this folder.
+[Online demo](https://fuzzy-love-cqucuowvuwt3uisf684zqg.streamlit.app/) · Local edits appear only in the local preview.
 
-Fuzzy Love ranks 12 fictional profiles for Lea. Change her preferences, compare fuzzy logic with a simple average, or adjust which fuzzy rules apply.
+## Follow one match
 
-## Where to look
+1. [demo.py](demo.py) reads the sidebar and opens the three tabs. Start here.
+2. [matching/profiles.py](matching/profiles.py) defines Lea’s preferences and the 12 people. Noah is 31 and drinks on weekends.
+3. [matching/ratings.py](matching/ratings.py) compares him with Lea. His age fit is 8. His drinking fit goes from 7 to 8.95 because it’s a nice-to-have.
+4. [matching/ranking.py](matching/ranking.py) checks deal-breakers, calls both engines and sorts the results.
+5. [engines/average.py](engines/average.py) averages the five fits. [engines/fuzzy.py](engines/fuzzy.py) applies seven rules and finds the centroid. Start at `fuzzy_score()`.
 
-| Folder | Job | Start here |
-| --- | --- | --- |
-| [engines/](engines/) | Score one profile from five fit ratings. | [Fuzzy rules and centroid](engines/fuzzy.py) or [simple average](engines/average.py) |
-| [matching/](matching/) | Compare profiles with Lea’s preferences, apply deal-breakers, call both engines, then rank eligible profiles. | [Matching calculation](matching/matches.py), [rank and tie handling](matching/ranking.py), [profile data](matching/profiles.py) |
-| [website/](website/) | Read the user’s choices and display the results. | [App screens](website/app.py) and [advanced settings](website/advanced_settings.py) |
+Noah’s five fits are **10, 8.95, 8, 10, 10**. He scores **9.39** by averaging and **7.25** with Mamdani.
 
-To follow one match, start with Noah in `matching/profiles.py`. Follow `match_profiles()` to see where his five fit ratings come from, then `fuzzy_score()` or `simple_score()` to see how they produce one number. Finally, `ranked()` puts his score in order alongside everyone else’s.
+## Edit the website
 
-[demo.py](demo.py) launches the website on Streamlit.
+In [ui/](ui/), change the controls in [sidebar.py](ui/sidebar.py), the profile display in [cards.py](ui/cards.py) and the preference check-in in [revisit.py](ui/revisit.py).
