@@ -12,3 +12,5 @@
 !/matching/*.py
 !/ui/
 !/ui/*.py
+!/ui/avatars/
+!/ui/avatars/*.svg

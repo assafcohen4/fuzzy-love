@@ -1,8 +1,6 @@
-"""The baseline gives each of the five fit ratings equal weight."""
+"""The simple engine treats all five fit ratings equally."""
 
 
 def simple_score(ratings):
-    """Five fits in, one score out. For Person 2, (10 + 4 + 8 + 7 + 8) / 5 = 7.4."""
-    total = (ratings["children"] + ratings["drinking"] + ratings["age"]
-             + ratings["distance"] + ratings["activity"])
-    return total / 5
+    """Noah's five fits give (10 + 8.95 + 8 + 10 + 10) / 5 = 9.39."""
+    return sum(ratings.values()) / 5

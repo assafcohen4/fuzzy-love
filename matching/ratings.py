@@ -1,74 +1,46 @@
-"""Turn a person's facts into the five fit ratings used by both engines."""
+"""How well does one person fit my preferences? Give each feature 0 to 10."""
 
-from matching import profiles
+from matching.profiles import ME
 
-# These are demo choices. Both penalties can be changed in the sidebar.
-AGE_PENALTY = 2.0       # Points lost per year outside the preferred range.
-DISTANCE_PENALTY = 0.2  # Points lost per km beyond the distance limit.
-
-# We chose these scores for Lea's default preference, "Special occasions".
-SPECIAL_OCCASION_FITS = {
-    profiles.NO_ALCOHOL: 2,
-    profiles.NEWLY_TEETOTAL: 3,
-    profiles.SOBER_CURIOUS: 5,
-    profiles.SPECIAL_OCCASIONS: 10,
-    profiles.WEEKENDS: 7,
-    profiles.MOST_NIGHTS: 1,
+# These are our design choices for Lea. Her preferred answers get 10.
+FAMILY_FIT = {ME["children"]: 10, "Unsure about children": 5, "Doesn't want children": 0}
+ACTIVITY_FIT = {ME["activity"]: 10, "Mostly relaxed": 5, "Most days": 5}
+DRINKING_FIT = {
+    ME["drinking"]: 10,
+    "Weekends": 7,
+    "Sober curious": 5,
+    "Newly teetotal": 3,
+    "Not at all": 2,
+    "Most nights": 1,
 }
 
 
-def drinking_fit(habit, preference):
-    """Compare two drinking choices. For Lea, weekends give a fit of 7/10."""
-    if preference == profiles.SPECIAL_OCCASIONS:
-        return SPECIAL_OCCASION_FITS[habit]
-
-    # For any other preference, each step away on the form costs three points.
-    return max(0, 10 - 3 * abs(habit - preference))
-
-
-def fit_ratings(person, preferences, age_penalty, distance_penalty):
-    """Return five raw fits and the years/km outside Lea's limits.
-    Noah is 31. With a 25–30 range he is one year outside, so age fit is 8.
+def nice_to_have(fit):
+    """I only count 35% of the gap for drinking and activity.
+    Noah drinks on weekends. His 7 becomes 10 - 0.35 × 3 = 8.95.
     """
-    youngest, oldest = preferences["age"]
-    # Inside the range both differences are zero or negative, so the gap is 0.
-    years_outside = max(0, youngest - person["age"], person["age"] - oldest)
-    km_over = max(0, person["distance"] - preferences["distance"])
+    gap = 10 - fit
+    return 10 - 0.35 * gap
 
-    fits = {
-        "children": 10 - abs(person["children"] - preferences["children"]),
-        "drinking": drinking_fit(person["drinking"], preferences["drinking"]),
-        "age": max(0, 10 - age_penalty * years_outside),
-        "distance": max(0, 10 - distance_penalty * km_over),
-        "activity": 10 - abs(person["activity"] - preferences["activity"]),
+
+def fit_ratings(person):
+    """Turn one profile into five numbers. Noah gets 10, 8.95, 8, 10, 10."""
+    youngest, oldest = ME["age_range"]
+    years_outside = 0
+    if person["age"] < youngest:
+        years_outside = youngest - person["age"]
+    if person["age"] > oldest:
+        years_outside = person["age"] - oldest
+
+    # Living closer than 15 km costs nothing.
+    extra_km = max(0, person["km"] - ME["max_km"])
+
+    # Noah is 31, one year above my limit. His age fit is 10 - 2 = 8.
+    # Each extra km costs 0.2 points. Neither fit can fall below zero.
+    return {
+        "children": FAMILY_FIT[person["children"]],
+        "drinking": nice_to_have(DRINKING_FIT[person["drinking"]]),
+        "age": max(0, 10 - 2 * years_outside),
+        "distance": max(0, 10 - 0.2 * extra_km),
+        "activity": nice_to_have(ACTIVITY_FIT[person["activity"]]),
     }
-    return fits, {"age": years_outside, "distance": km_over}
-
-
-def missed_deal_breakers(fits, gaps, smoker, importance):
-    """Return the reasons to hide a profile, e.g. ["Smoking"] or an empty list."""
-    reasons = []
-    for feature, fit in fits.items():
-        if importance[feature] != profiles.DEAL_BREAKER:
-            continue
-        # An age or distance limit still applies with a zero point penalty.
-        outside = gaps[feature] > 0 if feature in gaps else fit < 10
-        if outside:
-            reasons.append(profiles.LABELS[feature])
-    if smoker and importance["smoking"] == profiles.DEAL_BREAKER:
-        reasons.append("Smoking")
-    return reasons
-
-
-def adjust_for_importance(fits, importance):
-    """Return the five ratings that go into both engines.
-    A nice-to-have keeps 35% of the gap. Noah's drinking fit goes from
-    7 to 10 - 0.35 × (10 - 7) = 8.95. Important fits stay unchanged.
-    """
-    ratings = fits.copy()
-    for feature, fit in fits.items():
-        if importance[feature] == profiles.IGNORE:
-            ratings[feature] = 10
-        elif importance[feature] == profiles.NICE_TO_HAVE:
-            ratings[feature] = 10 - 0.35 * (10 - fit)
-    return ratings

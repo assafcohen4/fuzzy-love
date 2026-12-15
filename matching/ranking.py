@@ -1,69 +1,35 @@
-"""Score all profiles with both engines and sort by the selected method."""
+"""Follow one person through the demo, then put everyone in order."""
 
 from engines.average import simple_score
 from engines.fuzzy import fuzzy_score
-from matching import profiles
-from matching.ratings import adjust_for_importance, fit_ratings, missed_deal_breakers
-
-# Smoking is separate from the five ratings. A smoker loses the same
-# percentage of both scores. Deal-breakers are filtered out before scoring.
-SMOKER_MULTIPLIER = {
-    profiles.IGNORE: 1,
-    profiles.NICE_TO_HAVE: 0.90,
-    profiles.IMPORTANT: 0.65,
-}
+from matching.profiles import PEOPLE
+from matching.ratings import fit_ratings
 
 
-def match_profiles(preferences, importance, method, enabled_rules, age_penalty, distance_penalty):
-    """Return ranked matches and a separate list of excluded names and reasons."""
+def rank_people(engine):
+    """Take the engine choice and return a list of people, scores and ranks."""
     matches = []
-    excluded = []
-    for person in profiles.PROFILES:
-        # 1. Compare the facts with Lea's preferences and check deal-breakers.
-        fits, gaps = fit_ratings(person, preferences, age_penalty, distance_penalty)
-        reasons = missed_deal_breakers(fits, gaps, person["smoker"], importance)
-        if reasons:
-            excluded.append((person["name"], reasons))
-            continue
+    for person in PEOPLE:
+        if person["smoker"]:
+            continue  # Smoking is my only deal-breaker. Skip this person.
 
-        # 2. Feed the SAME five ratings into each engine.
-        fuzzy = None
-        average = None
-        if any(importance.values()):  # If every dial is off, leave everyone unranked.
-            ratings = adjust_for_importance(fits, importance)
-            average = simple_score(ratings)
-            fuzzy = fuzzy_score(ratings, enabled_rules)
+        # Both engines start with the same five ratings.
+        ratings = fit_ratings(person)
 
-            if person["smoker"]:
-                factor = SMOKER_MULTIPLIER[importance["smoking"]]
-                average *= factor
-                if fuzzy is not None:
-                    fuzzy *= factor
+        # Only the way we combine the five numbers changes.
+        if engine == "Simple average":
+            score = simple_score(ratings)
+        else:
+            score = fuzzy_score(ratings)
 
-        # The selected method sets the ranking. Both scores stay on the card.
-        matches.append({
-            "person": person, "fits": fits, "gaps": gaps,
-            "fuzzy": fuzzy, "simple": average,
-            "score": fuzzy if method == "fuzzy" else average,
-            "rank": None,
-        })
+        matches.append({"person": person, "score": score})
 
-    # 3. Sort eligible people and keep excluded names separate.
-    return rank_matches(matches), excluded
+    # Read the lambda as "sort each match by its score". Highest goes first.
+    matches.sort(key=lambda match: match["score"], reverse=True)
 
-
-def rank_matches(matches):
-    """Highest first. Ties share a rank (1, 1, 3). Missing scores go last."""
-    scored = [match for match in matches if match["score"] is not None]
-    unscored = [match for match in matches if match["score"] is None]
-    scored.sort(key=lambda match: match["score"], reverse=True)
-
-    for match in scored:
-        # Rank is one plus the number of people with a higher score.
-        # A tiny tolerance keeps rounding errors from breaking a tie.
-        better = 0
-        for other in scored:
-            if other["score"] > match["score"] + 0.00000001:
-                better += 1
-        match["rank"] = 1 + better
-    return scored + unscored
+    # index() finds the first position with this score. Add one because
+    # Python starts at zero. That gives tied scores the same rank.
+    scores = [match["score"] for match in matches]
+    for match in matches:
+        match["rank"] = scores.index(match["score"]) + 1
+    return matches
