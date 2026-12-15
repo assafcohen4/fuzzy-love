@@ -15,8 +15,8 @@ with profile:
 with results:
     engine = st.segmented_control(
         "Rank my matches by",
-        ["Fuzzy logic (Mamdani)", "Simple average"],
-        default="Fuzzy logic (Mamdani)", required=True, width="stretch",
+        ['Fuzzy logic "engine 1"', "Simple average"],
+        default='Fuzzy logic "engine 1"', required=True, width="stretch",
     )
     matches = rank_people(engine)
     for match in matches:

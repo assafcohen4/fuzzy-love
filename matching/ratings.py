@@ -25,12 +25,12 @@ def nice_to_have(fit):
 
 def fit_ratings(person):
     """Turn one profile into five numbers. Noah gets 10, 8.95, 8, 10, 10."""
-    youngest, oldest = ME["age_range"]
+    min_age, max_age = ME["age_range"]
     years_outside = 0
-    if person["age"] < youngest:
-        years_outside = youngest - person["age"]
-    if person["age"] > oldest:
-        years_outside = person["age"] - oldest
+    if person["age"] < min_age:
+        years_outside = min_age - person["age"]
+    if person["age"] > max_age:
+        years_outside = person["age"] - max_age
 
     # Living closer than 15 km costs nothing.
     extra_km = max(0, person["km"] - ME["max_km"])
