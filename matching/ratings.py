@@ -18,7 +18,7 @@ DEFAULT_FITS = {"children": FAMILY_FIT, "drinking": DRINKING_FIT, "activity": AC
 
 def nice_to_have(fit):
     """For activity, I only count 35% of the gap.
-    Omar's activity fit of 5 becomes 10 - 0.35 × 5 = 8.25.
+    Luca's activity fit of 5 becomes 10 - 0.35 × 5 = 8.25.
     """
     gap = 10 - fit
     return 10 - 0.35 * gap
