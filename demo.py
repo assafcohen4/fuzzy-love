@@ -19,9 +19,6 @@ with results:
         ["Fuzzy engine 1", "Fuzzy engine 2", "Average"],
         default="Fuzzy engine 1", required=True, width="stretch",
     )
-    if engine == "Fuzzy engine 2":
-        st.caption("Sugeno weights · Family plans 5 · Drinking 4 · Age 3 · Distance 2 · Activity 1")
-
     matches = rank_people(engine, fits)
     for match in matches:
         show_match(match)

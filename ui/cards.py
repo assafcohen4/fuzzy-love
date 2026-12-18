@@ -23,7 +23,6 @@ def show_me():
             ["Activity", ME["activity"], "Nice to have"],
             ["Smoking", "Non-smoker", "Deal-breaker"],
         ], hide_index=True, hide_header=True, border="horizontal")
-        st.caption("I skip smokers. For activity, a 1-point gap costs only 0.35 points.")
 
 
 def edit_fit_scores():
