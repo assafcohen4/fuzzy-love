@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
-<title>Sam as a classic toy figure</title>
+<title>Alex as a classic toy figure</title>
 <rect x="0" y="0" width="120" height="120" rx="15" fill="#e4e9ec"/>
 <rect x="34" y="109" width="52" height="11" rx="0" fill="#204272"/>
 <rect x="59" y="115" width="2" height="5" rx="0" fill="#122e50"/>
-<path fill="#008443" d="M40 68H33Q25 68 22 76L15 91V101H31L35 88L40 84Z"/><path fill="#005b32" d="M36 72L28 92V101H32L40 86Z"/><rect x="18" y="101" width="10" height="5" rx="0" fill="#dea200"/><path fill="none" stroke="#ffcf00" stroke-width="5.8" stroke-linecap="round" d="M17 115A8 8 0 1 1 29 115"/>
-<g transform="translate(120 0) scale(-1 1)"><path fill="#008443" d="M40 68H33Q25 68 22 76L15 91V101H31L35 88L40 84Z"/><path fill="#005b32" d="M36 72L28 92V101H32L40 86Z"/><rect x="18" y="101" width="10" height="5" rx="0" fill="#dea200"/><path fill="none" stroke="#ffcf00" stroke-width="5.8" stroke-linecap="round" d="M17 115A8 8 0 1 1 29 115"/></g>
-<path fill="#005b32" d="M38 68H82L89 111H31Z"/>
-<path fill="#008443" d="M39 68H81L87 108H33Z"/>
+<path fill="#d71f1b" d="M40 68H33Q25 68 22 76L15 91V101H31L35 88L40 84Z"/><path fill="#a51613" d="M36 72L28 92V101H32L40 86Z"/><rect x="18" y="101" width="10" height="5" rx="0" fill="#dea200"/><path fill="none" stroke="#ffcf00" stroke-width="5.8" stroke-linecap="round" d="M17 115A8 8 0 1 1 29 115"/>
+<g transform="translate(120 0) scale(-1 1)"><path fill="#d71f1b" d="M40 68H33Q25 68 22 76L15 91V101H31L35 88L40 84Z"/><path fill="#a51613" d="M36 72L28 92V101H32L40 86Z"/><rect x="18" y="101" width="10" height="5" rx="0" fill="#dea200"/><path fill="none" stroke="#ffcf00" stroke-width="5.8" stroke-linecap="round" d="M17 115A8 8 0 1 1 29 115"/></g>
+<path fill="#a51613" d="M38 68H82L89 111H31Z"/>
+<path fill="#d71f1b" d="M39 68H81L87 108H33Z"/>
 <rect x="48" y="58" width="24" height="10" rx="0" fill="#ffcf00"/>
 <rect x="48" y="58" width="24" height="7" rx="0" fill="#dea200"/>
 <rect x="48" y="9" width="24" height="12" rx="3" fill="#ffcf00"/>
@@ -17,5 +17,4 @@
 <circle cx="49" cy="37" r="3" fill="#171717"/>
 <g transform="translate(120 0) scale(-1 1)"><circle cx="49" cy="37" r="3" fill="#171717"/></g>
 <path fill="none" stroke="#171717" stroke-width="3" stroke-linecap="round" d="M49 48C54 55 66 55 71 48"/>
-<path fill="#171717" d="M32 38V23Q32 8 53 8H70Q88 8 88 24V38H83V28L71 22L39 28L37 38Z"/>
 </svg>

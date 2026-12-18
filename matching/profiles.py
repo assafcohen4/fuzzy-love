@@ -15,9 +15,9 @@ ME = {
 PEOPLE = [
     dict(name="Noah", age=31, km=8, smoker=False,
          children="Wants children", drinking="Weekends", activity="2–3 times a week"),
-    dict(name="Omar", age=29, km=6, smoker=False,
+    dict(name="Alex", age=29, km=6, smoker=False,
          children="Wants children", drinking="Special occasions", activity="2–3 times a week"),
-    dict(name="Sam", age=28, km=12, smoker=False,
+    dict(name="Omar", age=28, km=12, smoker=False,
          children="Wants children", drinking="Newly teetotal", activity="Mostly relaxed"),
     dict(name="Nora", age=26, km=4, smoker=False,
          children="Unsure about children", drinking="Special occasions", activity="2–3 times a week"),
