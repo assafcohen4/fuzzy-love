@@ -1,4 +1,4 @@
-"""Me and the twelve fictional people I could meet. These are profile facts."""
+"""Me and the fifteen fictional people I could meet. These are profile facts."""
 
 # In this demo I am Lea, 27. The age range below is what I want in a partner.
 ME = {
@@ -27,6 +27,12 @@ PEOPLE = [
          children="Wants children", drinking="Special occasions", activity="2–3 times a week"),
     dict(name="Omar", age=31, km=8, smoker=False,
          children="Wants children", drinking="Most nights", activity="2–3 times a week"),
+    dict(name="Maya", age=32, km=9, smoker=False,
+         children="Unsure about children", drinking="Special occasions", activity="Mostly relaxed"),
+    dict(name="Ben", age=25, km=17, smoker=False,
+         children="Unsure about children", drinking="Sober curious", activity="2–3 times a week"),
+    dict(name="Iris", age=28, km=43, smoker=False,
+         children="Unsure about children", drinking="Special occasions", activity="2–3 times a week"),
     dict(name="Kai", age=24, km=10, smoker=False,
          children="Doesn't want children", drinking="Weekends", activity="Most days"),
     dict(name="Arun", age=28, km=11, smoker=True,
