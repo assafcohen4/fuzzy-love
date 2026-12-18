@@ -13,18 +13,19 @@ DRINKING_FIT = {
     "Not at all": 2,
     "Most nights": 1,
 }
+DEFAULT_FITS = {"children": FAMILY_FIT, "drinking": DRINKING_FIT, "activity": ACTIVITY_FIT}
 
 
 def nice_to_have(fit):
-    """I only count 35% of the gap for drinking and activity.
-    Noah drinks on weekends. His 7 becomes 10 - 0.35 × 3 = 8.95.
+    """For activity, I only count 35% of the gap.
+    Sam's activity fit of 5 becomes 10 - 0.35 × 5 = 8.25.
     """
     gap = 10 - fit
     return 10 - 0.35 * gap
 
 
-def fit_ratings(person):
-    """Turn one profile into five numbers. Noah gets 10, 8.95, 8, 10, 10."""
+def fit_ratings(person, fits=DEFAULT_FITS):
+    """Turn one profile into five numbers. By default Noah gets 10, 7, 8, 10, 10."""
     min_age, max_age = ME["age_range"]
     years_outside = 0
     if person["age"] < min_age:
@@ -38,9 +39,9 @@ def fit_ratings(person):
     # Noah is 31, one year above my limit. His age fit is 10 - 2 = 8.
     # Each extra km costs 0.2 points. Neither fit can fall below zero.
     return {
-        "children": FAMILY_FIT[person["children"]],
-        "drinking": nice_to_have(DRINKING_FIT[person["drinking"]]),
+        "children": fits["children"][person["children"]],
+        "drinking": fits["drinking"][person["drinking"]],
         "age": max(0, 10 - 2 * years_outside),
         "distance": max(0, 10 - 0.2 * extra_km),
-        "activity": nice_to_have(ACTIVITY_FIT[person["activity"]]),
+        "activity": nice_to_have(fits["activity"][person["activity"]]),
     }

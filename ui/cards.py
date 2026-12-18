@@ -3,6 +3,7 @@
 import streamlit as st
 
 from matching.profiles import ME
+from matching.ratings import DEFAULT_FITS
 
 
 def show_me():
@@ -16,13 +17,27 @@ def show_me():
         st.markdown("#### My preferences")
         st.table([
             ["Family plans", ME["children"], "Important"],
-            ["Drinking", ME["drinking"], "Nice to have"],
+            ["Drinking", ME["drinking"], "Important"],
             ["Age", f"{youngest}–{oldest} years", "Important"],
             ["Distance", f"Within {ME['max_km']} km", "Important"],
             ["Activity", ME["activity"], "Nice to have"],
             ["Smoking", "Non-smoker", "Deal-breaker"],
         ], hide_index=True, hide_header=True, border="horizontal")
-        st.caption("I skip smokers. For drinking and activity, a 1-point gap costs only 0.35 points.")
+        st.caption("I skip smokers. For activity, a 1-point gap costs only 0.35 points.")
+
+
+def edit_fit_scores():
+    """Each slider starts at Lea's original score, e.g. Weekends starts at 7."""
+    with st.popover("Edit fit scores", width="stretch"):
+        st.caption("0 = poor fit · 10 = perfect fit")
+        family, drinking, activity = st.tabs(["Family plans", "Drinking", "Activity"])
+        tabs = {"children": family, "drinking": drinking, "activity": activity}
+        fits = {}
+        for feature, tab in tabs.items():
+            fits[feature] = {}
+            for answer, score in DEFAULT_FITS[feature].items():
+                fits[feature][answer] = tab.slider(answer, 0, 10, score)
+        return fits
 
 
 def show_match(match):
