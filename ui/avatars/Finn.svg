@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
-<title>Iris as a classic toy figure</title>
+<title>Finn as a classic toy figure</title>
 <rect x="0" y="0" width="120" height="120" rx="15" fill="#e4e9ec"/>
 <rect x="34" y="109" width="52" height="11" rx="0" fill="#204272"/>
 <rect x="59" y="115" width="2" height="5" rx="0" fill="#122e50"/>
@@ -18,4 +18,6 @@
 <g transform="translate(120 0) scale(-1 1)"><circle cx="49" cy="37" r="3" fill="#171717"/></g>
 <path fill="none" stroke="#171717" stroke-width="3" stroke-linecap="round" d="M49 48C54 55 66 55 71 48"/>
 <path fill="#ae4116" d="M32 38V23Q32 8 53 8H70Q88 8 88 24V38H83V28L71 22L39 28L37 38Z"/>
+<path fill="#171717" d="M60 42Q51 40 45 46L60 44Z"/>
+<g transform="translate(120 0) scale(-1 1)"><path fill="#171717" d="M60 42Q51 40 45 46L60 44Z"/></g>
 </svg>

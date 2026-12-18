@@ -1,13 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
-<title>Maya as a classic toy figure</title>
+<title>Max as a classic toy figure</title>
 <rect x="0" y="0" width="120" height="120" rx="15" fill="#e4e9ec"/>
-<rect x="30" y="29" width="60" height="43" rx="6" fill="#171717"/>
 <rect x="34" y="109" width="52" height="11" rx="0" fill="#204272"/>
 <rect x="59" y="115" width="2" height="5" rx="0" fill="#122e50"/>
-<path fill="#d8386a" d="M40 68H33Q25 68 22 76L15 91V101H31L35 88L40 84Z"/><path fill="#ab2454" d="M36 72L28 92V101H32L40 86Z"/><rect x="18" y="101" width="10" height="5" rx="0" fill="#dea200"/><path fill="none" stroke="#ffcf00" stroke-width="5.8" stroke-linecap="round" d="M17 115A8 8 0 1 1 29 115"/>
-<g transform="translate(120 0) scale(-1 1)"><path fill="#d8386a" d="M40 68H33Q25 68 22 76L15 91V101H31L35 88L40 84Z"/><path fill="#ab2454" d="M36 72L28 92V101H32L40 86Z"/><rect x="18" y="101" width="10" height="5" rx="0" fill="#dea200"/><path fill="none" stroke="#ffcf00" stroke-width="5.8" stroke-linecap="round" d="M17 115A8 8 0 1 1 29 115"/></g>
-<path fill="#ab2454" d="M38 68H82L89 111H31Z"/>
-<path fill="#d8386a" d="M39 68H81L87 108H33Z"/>
+<path fill="#00928e" d="M40 68H33Q25 68 22 76L15 91V101H31L35 88L40 84Z"/><path fill="#006461" d="M36 72L28 92V101H32L40 86Z"/><rect x="18" y="101" width="10" height="5" rx="0" fill="#dea200"/><path fill="none" stroke="#ffcf00" stroke-width="5.8" stroke-linecap="round" d="M17 115A8 8 0 1 1 29 115"/>
+<g transform="translate(120 0) scale(-1 1)"><path fill="#00928e" d="M40 68H33Q25 68 22 76L15 91V101H31L35 88L40 84Z"/><path fill="#006461" d="M36 72L28 92V101H32L40 86Z"/><rect x="18" y="101" width="10" height="5" rx="0" fill="#dea200"/><path fill="none" stroke="#ffcf00" stroke-width="5.8" stroke-linecap="round" d="M17 115A8 8 0 1 1 29 115"/></g>
+<path fill="#006461" d="M38 68H82L89 111H31Z"/>
+<path fill="#00928e" d="M39 68H81L87 108H33Z"/>
 <rect x="48" y="58" width="24" height="10" rx="0" fill="#ffcf00"/>
 <rect x="48" y="58" width="24" height="7" rx="0" fill="#dea200"/>
 <rect x="48" y="9" width="24" height="12" rx="3" fill="#ffcf00"/>
@@ -18,7 +17,9 @@
 <circle cx="49" cy="37" r="3" fill="#171717"/>
 <g transform="translate(120 0) scale(-1 1)"><circle cx="49" cy="37" r="3" fill="#171717"/></g>
 <path fill="none" stroke="#171717" stroke-width="3" stroke-linecap="round" d="M49 48C54 55 66 55 71 48"/>
-<path fill="#171717" d="M30 56V30Q30 7 57 7H64Q90 7 90 30V56H84V31Q73 31 68 21Q60 31 36 31V56Z"/>
+<path fill="#171717" d="M33 26V22Q33 7 55 7H65Q87 7 87 22V26Z"/>
+<rect x="32" y="23" width="64" height="6" rx="2" fill="#171717"/>
+<rect x="33" y="27" width="62" height="2" rx="1" fill="#00000042"/>
 <circle cx="49" cy="37" r="7.5" stroke="#181818" stroke-width="2" fill="none"/><rect x="35" y="35" width="7" height="2" rx="0" fill="#171717"/>
 <g transform="translate(120 0) scale(-1 1)"><circle cx="49" cy="37" r="7.5" stroke="#181818" stroke-width="2" fill="none"/><rect x="35" y="35" width="7" height="2" rx="0" fill="#171717"/></g>
 <rect x="56" y="35" width="8" height="2" rx="0" fill="#171717"/>
