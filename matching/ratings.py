@@ -8,8 +8,8 @@ ACTIVITY_FIT = {ME["activity"]: 10, "Mostly relaxed": 5, "Most days": 5}
 DRINKING_FIT = {
     ME["drinking"]: 10,
     "Weekends": 7,
-    "Sober curious": 5,
-    "Newly teetotal": 3,
+    "Trying to drink less": 5,
+    "Recently stopped": 3,
     "Not at all": 2,
     "Most nights": 1,
 }
